@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="poklad_style.css">
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<body>
+
+     <section class="mainpanel">
+        <a href="https://www.nocvedcu.cz/program" target="_blank"><img src="img/noc_vedcu.png" id = "noc_vedcu"></a>
+
+        <h1>Česká literatura jako národní poklad</h1>      
+
+        <div style="clear:both;"></div>
+
+        <h2><em>Každá její stránka je klíčem k paměti našeho národa – od středověkých legend, staré kronikáře, přes Máchův romantický sen, Čapkovo varování před budoucností až po její pestré proměny ve 20. a 21. století. Je to národní bohatství, které obvykle neukládáme do trezorů, i když i taková období naši literaturu poznamenala, ale do knihoven, škol a srdcí čtenářů. Česká literatura není jen historie – je živým důkazem, že i malý národ může vytvořit díla s nemalým ohlasem nejen doma, ale i v zahraničí, což je případ Karla Čapla, Jaroslava Haška, jehož čtou a diskutují až v USA, nebo Bohumila Hrabala. Tím ovšem výčet zdaleka nekončí. Čtěme svůj poklad. Je náš.</em></h2>
+
+        <div class = "portret">
+            <img src="img/macha_transparent_bg.png" alt="Karel Hynek Mácha" id="macha">
+        </div>
+
+        <div style="clear:both;"></div>
+
+        <h3>Pokuste se v následujícím kvízu otestovat své znalosti z české literatury.</h3>
+
+        <p id="legend_timer">Časovač: <br>10 sekund na otázku bez filmové ukázky<br>60 sekund na otázku s filmovou ukázkou (50 sekund filmová ukázka + 10 sekund na odpověď)</p>
+
+        <input type="button" value="START" id="start_button">
+    </section>
+
+    <section>
+        <div>
+            <p class = "question">1/ Jaká je naše nejstarší kronika, jejíhož autora vidíte na obrázku?</p>
+            <form>
+                <ul>
+                    <li><em>Dalimilova kronika</em> <input type="radio" class="radius-slider" value = "Dalimil" name="kronika"/></li>
+                    <li><em>Kronika česká</em> Václava Hájka z Libočan <input type="radio" class="radius-slider" value = "Hajek" name="kronika"/></li>
+                    <li><em>Chronika Boemorum</em> <input type="radio" class="radius-slider" value = "Kosmas" name="kronika"/></li>
+                    <li><em>Orbis pictus</em> <input type="radio" class="radius-slider" value = "Orbis_Pictus" name="kronika"/></li>
+                    <li><em>Kronika tak řečeného Dalimila</em> <input type="radio" class="radius-slider" value = "Dalimil" name="kronika"/></li>
+                </ul>
+                <button type="submit" id="submit_kronika">Potvrdit</button>
+            </form>
+        </div>
+        <div style="float:right;">
+            <a href="img/Kosmas.jpg" target="_blank"><img src = "img/Kosmas.jpg" alt="Kosmas" class="kosmas"></a>
+        </div>
+        <div style="clear:both;"></div>
+       <div id="result_kroniky"></div>
+    </section>
+
+    <section>
+        <p class = "question">2/ Kdo je autorem románu <em>Proces</em>?</p>
+        <form>
+            <ul>
+                <li>Franz Kafka <input type="radio" class="radius-slider" value = "Kafka" name="autor"/></li>
+                <li>Gustav Meyrink <input type="radio" class="radius-slider" value = "Meyrink" name="autor"/></li>
+                <li>Oldřich Daněk <input type="radio" class="radius-slider" value = "Daněk" name="autor"/></li>
+            </ul>
+            <button type="submit" id="submit_authors">Potvrdit</button>
+        </form>
+
+        <a href="img/kafka_proces2.jpg" target="_blank"><img src="img/kafka_proces2.jpg" alt="kafka" class = "kafka"></a>
+        <div style="clear:both;"></div>
+
+        <div id="result_authors"></div>
+    </section>
+
+    <section>
+        <p class = "question">3/ Koho najdete na fotografiích?</p>
+
+        <div class = "authors_container">
+            <a href="img/kafka.jpg" target="_blank"><img src="img/kafka.jpg" alt="kafka" class = "spisovatele"></a>
+            <a href="img/jirasek.jpg" target="_blank"><img src="img/jirasek.jpg" alt="jirasek" class = "spisovatele"></a>
+            <a href="img/mrstik.jpg" target="_blank"><img src="img/mrstik.jpg" alt="mrstik" class = "spisovatele"></a>
+        </div>
+        
+        <form>
+            <ul>
+                <li>Franz Kafka, Alois Jirásek, Vilém Mrštík <input type="radio" class="radius-slider" value = "Kafka" name="foto"/></li>
+                <li>Gustav Meyrink, Eliška Krásnohorská, F. X. Šalda <input type="radio" class="radius-slider" value = "Meyrink" name="foto"/></li>
+                <li>Tomáš Garrigue Masaryk, Jan Neruda, Alois Jirásek <input type="radio" class="radius-slider" value = "Masaryk" name="foto"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+        <div id="result_foto"></div>
+    </section>
+
+    <section>
+        <p class = "question">4/ Následující ukázka je z filmu <em>Otec Kondelík a ženich Vejvara</em>, který byl natočen v roce 1937 režisérem Miroslavem J. Krňanským podle předlohy stejnojmenného románu. Kdo je jeho autorem?</p>
+
+        <div class="aspect-video">
+            <iframe
+                src="https://www.youtube.com/embed/yEO456_EMJU?end=50"
+                title="YouTube video"
+                frameborder="0"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <form>
+            <ul>
+                <li>Jan Neruda <input type="radio" class="radius-slider" value = "Neruda" name="video"/></li>
+                <li>Ignát Herrmann <input type="radio" class="radius-slider" value = "Herrmann" name="video"/></li>
+                <li>Svatopluk Čech <input type="radio" class="radius-slider" value = "Cech" name="video"/></li>
+                <li>Alois Jirásek <input type="radio" class="radius-slider" value = "Jirasek" name="video"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+        <div id="result_video"></div>
+    </section>
+
+    <section>
+        <p class = "question">5/ Který český básník je autorem těchto kreseb hradů?</p>
+
+        <div class = "authors_container">
+            <a href="img/Bezdez od SV, asi 1833 nebo 1834.jpg" target="_blank"><img src = "img/Bezdez od SV, asi 1833 nebo 1834.jpg" alt="SV1" class="sv"></a>
+            <a href="img/Valdstejn od SV, asi 1835 nebo 1836.jpg" target="_blank"><img src = "img/Valdstejn od SV, asi 1835 nebo 1836.jpg" alt="SV2" class="sv"></a>
+            <a href="img/Kokorin od SZ, asi 1832.jpg" target="_blank"><img src = "img/Kokorin od SZ, asi 1832.jpg" alt="SV3" class="sv"></a>
+            <a href="img/Valecov od JV, asi 1833.jpg" target="_blank"><img src = "img/Valecov od JV, asi 1833.jpg" alt="SV4" class="sv"></a>
+        </div>
+
+        <form>
+            <ul>
+                <li>Jan Neruda <input type="radio" class="radius-slider" value = "Neruda" name="castle"/></li>
+                <li>Karel Hynek Mácha <input type="radio" class="radius-slider" value = "Macha" name="castle"/></li>
+                <li>Karel Kramerius <input type="radio" class="radius-slider" value = "Kramerius" name="castle"/></li>
+                <li>Karel Sabina <input type="radio" class="radius-slider" value = "Sabina" name="castle"/></li>
+                <li>Josef Kajetán Tyl <input type="radio" class="radius-slider" value = "Tyl" name="castle"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+        <div id="result_picture"></div>
+    </section>
+
+    <section>
+        <p class = "question">6/ Postava na obrázku, kterou nakreslil Josef Lada, je:</p>
+        <div>
+            <form>
+                <ul>
+                    <li>Josef Švejk <input type="radio" class="radius-slider" value = "Svejk" name="svejk"/></li>
+                    <li>Bohumil Hrabal <input type="radio" class="radius-slider" value = "Hrabal" name="svejk"/></li>
+                    <li>Josef K. <input type="radio" class="radius-slider" value = "Josef K." name="svejk"/></li>
+                    <li>F. L. Věk<input type="radio" class="radius-slider" value = "F. L. Věk" name="svejk"/></li>
+                    <li>Vodník <input type="radio" class="radius-slider" value = "Vodník" name="svejk"/></li>
+                    <li>Jaroslav Hašek <input type="radio" class="radius-slider" value = "Hasek" name="svejk"/></li>
+                </ul>
+                <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+        </div>
+
+        <div style="float: right;">
+            <a href="img/svejk.jpg" target="_blank"><img src="img/svejk.jpg" alt="Josef Švejk" class="svejk_picture"/></a>
+        </div>
+       <div style="clear:both;"></div>
+        <div id="result_svejk"></div>
+    </section>
+
+    <section>
+        <p class = "question">7/ Z jaké knihy je tento úryvek?</p>
+        <p class = "babicka">Už ji mrzelo vycházet, kam právě nemusela, jen aby na chvíli těch
+        očí se zprostila, které ji všady pronásledovaly. Už ji přestala muzika
+        těšit, protože vždy z některého kouta v sednici pošmúrný obličej na
+        ni se díval; už nechodila tak ráda na přástvy, neboť věděla: jistě,
+        jestli nesedí ve světnici, že stojí venku u okna černý myslivec, a
+        děvčeti vázl hlas v hrdle a nit se ji trhala. Trápilo ji to. Každý
+        pozoroval změnu na ní, ale nikdo si nepomyslil, že by myslivec snad
+        tím vinen byl; považovaliť ho za blázna a myslilo se, že ho nechává
+        Viktorka za sebou chodit, protože si právě jiné pomoci neví. Jednou
+        ale povídala Viktorka kamarádkám: „To mi věřte, děvčata, kdyby
+        teď právě ženich pro mne přišel, ať by si byl chudý nebo bohatý,
+        pěkný nebo ošklivý, hned bych si ho vzala, jen kdyby byl
+        přespolní.“</p>
+
+        <br>
+
+        <form>
+            <ul>
+                <li><em>Karla</em> Boženy Němcové<input type="radio" class="radius-slider" value = "Karla" name="babicka"/></li>
+                <li><em>Povídky malostranské</em> Jana Nerudy <input type="radio" class="radius-slider" value = "povidkymalostranske" name="babicka"/></li>
+                <li><em>Babička</em> Boženy Němcové<input type="radio" class="radius-slider" value = "Babicka" name="babicka"/></li>
+                <li><em>Poslední paní Hlohovská</em> Kaolíny Světlé<input type="radio" class="radius-slider" value = "hlohovska" name="babicka"/></li>
+                <li><em>Sestra</em> Jáchyma Topola<input type="radio" class="radius-slider" value = "sestra" name="babicka"/></li>
+                <li><em>Proti všem</em> Aloise Jiráska <input type="radio" class="radius-slider" value = "protivsem" name="babicka"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+
+            <div id="result_babicka"></div>
+    </section>
+
+    <section>
+        <p class = "question">8/ Tento černobílý film  z roku 1937 natočil režisér Hugo Haas, který k němu napsal i scénář. Podle jakého díla je film natočen?</p>
+
+        <div class="aspect-video">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/pFY6WPb7Dig?end=50" title="Bílá nemoc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <form>
+                <ul>
+                    <li><em>Bílá Nemoc</em> <input type="radio" class="radius-slider" value = "bilanenmoc" name="hass"/></li>
+                    <li><em>R.U.R.</em> <input type="radio" class="radius-slider" value = "rur" name="hass"/></li>
+                    <li><em>Mravnost nade vše</em> <input type="radio" class="radius-slider" value = "mravnost" name="hass"/></li>
+                    <li><em>Děvčata, nedejte se!</em> <input type="radio" class="radius-slider" value = "devcata" name="hass"/></li>
+                    <li><em>Andula vyhrála</em> <input type="radio" class="radius-slider" value = "andula" name="hass"/></li>
+                </ul>
+                <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+
+            <div id="result_hass"></div>
+    </section>
+
+    <section>
+        <p class = "question">9/ Kdo napsal tuto hru?</p>
+
+        <form>
+                <ul>
+                    <li>Vladislav Vančura <input type="radio" class="radius-slider" value = "vancura" name="bilanenmoc"/></li>
+                    <li>Josef Čapek<input type="radio" class="radius-slider" value = "josefcapek" name="bilanenmoc"/></li>
+                    <li>Tomáš Garrigue Masaryk<input type="radio" class="radius-slider" value = "tgm" name="bilanenmoc"/></li>
+                    <li>Karel Čapek<input type="radio" class="radius-slider" value = "karelcapek" name="bilanenmoc"/></li>
+                    <li>Vítězslav Nezval<input type="radio" class="radius-slider" value = "vitezslavnezval" name="bilanenmoc"/></li>
+                </ul>
+                <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+
+            <div id="result_bila_nemoc"></div>
+    </section>
+
+    <section>
+        <p class = "question">10/ Jediným nositelem Nobelovy ceny za literuturu je u nás Jaroslav Seifert, který ji obdržel v roce 1984. Dokážete určit, který český spisovatel na fotografiích je Jaroslav Seifert?</p>
+
+        <form>
+            <div class = "authors_container">
+                <div class ="authors">
+                    <a href="img/seifert.jpg" target="_blank"><img src="img/seifert.jpg" width="250" alt="Jaroslav Seifert"></a><br>
+                    <input type="radio" class="radius-slider" value = "seifert" name="jaroslavseifert"/>
+                </div>
+                
+                <div class ="authors">
+                    <a href="img/holan.png" target="_blank"><img src="img/holan.png" height="180" alt="František Holan"></a><br>
+                    <input type="radio" class="radius-slider" value = "holan" name="jaroslavseifert"/>
+                </div>
+
+                <div class ="authors">
+                    <a href="img/nezval.jpeg" target="_blank"><img src="img/nezval.jpeg" height="180" alt="Vítězslav Nezval"></a><br>
+                    <input type="radio" class="radius-slider" value = "nezval" name="jaroslavseifert"/>
+                </div>
+
+                <div class ="authors">
+                    <a href="img/capek.png" target="_blank"><img src="img/capek.png" height="180" alt="Karel Čapek"></a><br>
+                    <input type="radio" class="radius-slider" value = "capek" name="jaroslavseifert"/>
+                </div>
+            </div>
+
+            <div class ="authors">
+                <a href="img/kundera.jpg" target="_blank"><img src="img/kundera.jpg" height="180" alt="Milan Kundera"></a><br>
+                <input type="radio" class="radius-slider" value = "kundera" name="jaroslavseifert"/>
+            </div>
+            <div style="clear:both;"></div>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+
+        <div style="clear:both;"></div>
+
+        <div id="result_foto_authors"></div>
+
+        <div style="clear:both;"></div>
+    </section>
+
+    <section>
+        <p class = "question">11/ Jak se jmenuje film  a autor literární předlohy, ze které je tato ukázka?</p>
+
+        <div class="aspect-video">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/Tname3ApKzg?end=50" title="Slavnosti sněženek - Technická závada" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <form>
+                <ul>
+                    <li><em>Slavnosti sněženek</em> Bohumila Hrabala<input type="radio" class="radius-slider" value = "snezenky" name="hrabal"/></li>
+                    <li><em>Slavnosti sněženek</em> Václava Havla<input type="radio" class="radius-slider" value = "havel" name="hrabal"/></li>
+                    <li><em>Slavnosti sněženek</em> Michala Viewegha<input type="radio" class="radius-slider" value = "viewegh" name="hrabal"/></li>
+                    <li><em>Slavnosti sněženek</em> Jana Nerudy<input type="radio" class="radius-slider" value = "neruda" name="hrabal"/></li>
+                </ul>
+                <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+
+            <div id="result_slavnosti_snezenek"></div>
+    </section>
+
+    <section>
+        <p class = "question">12/ Kaligramy nepsal jen Guillaume Apollinaire (viz obrázek vlevo), ale také jeden český autor, který je známý spíše svými divadelními hrami. Přesto je autorem i této básně (vpravo), která je součástí jeho básnícké sbírky <em>Antikódy</em> vydané v roce 1964. Jaké je jeho jméno?</p>
+
+        <div class = "authors_container">
+            <a href="img/appollinaire.jpeg" target="_blank"><img src="img/appollinaire.jpeg" alt="kaligram_apollinaire" class="kaligram"></a>
+            <a href="img/havel.jpg" target="_blank"><img src="img/havel.jpg" alt="kaligram_havel" class="kaligram2"></a>
+        </div>
+
+        <br>
+
+        <form>
+                <ul>
+                    <li>Jiří Kolář<input type="radio" class="radius-slider" value = "kolar" name="antikody"/></li>
+                    <li>Bohumil Hrabal<input type="radio" class="radius-slider" value = "hrabal" name="antikody"/></li>
+                    <li>Václav Havel<input type="radio" class="radius-slider" value = "havel" name="antikody"/></li>
+                    <li>J. H. Krchovský<input type="radio" class="radius-slider" value = "krchovsky" name="antikody"/></li>
+                    <li>Josef Topol<input type="radio" class="radius-slider" value = "topol" name="antikody"/></li>
+                    <li>Pavel Kohout<input type="radio" class="radius-slider" value = "kohout" name="antikody"/></li>
+                </ul>
+                <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+
+            <div id="result_kaligramy"></div>
+
+    </section>
+
+    <section>
+        <p class = "question">13/ Co je kaligram?</p>
+
+        <form>
+                <ul>
+                    <li>Báseň, která kombinuje textové a obrazové prvky<input type="radio" class="radius-slider" value = "ano" name="kaligram"/></li>
+                    <li>Báseň, která kombinuje zvuk a vizuální prvky<input type="radio" class="radius-slider" value = "ne" name="kaligram"/></li>
+                    <li>Báseň, která kombinuje film a textové prvky<input type="radio" class="radius-slider" value = "ne" name="kaligram"/></li>
+                </ul>
+                <button type="submit" id="submit_foto">Potvrdit</button>
+            </form>
+
+            <div id="result_kaligramy_cotoje"></div>
+    </section>
+
+
+    <section>
+        <p class = "question">14/ Josef Abrhám hrál ve filmu <em>Člověk proti zkáze</em>  z roku 1989. Scénář i režii napsali Otto Zelenka a Štěpán Skalský. Jakého českého spisovatele Abrhám ztvárnil?</p>
+
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/wCj6UpZNs-Y?end=50" title="Člověk proti zkáze, (1989) My Češi si vládnout neumíme ale ..." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <form>
+            <ul>
+                <li>Karla Poláčka <input type="radio" class="radius-slider" value = "karel_polacek" name="capek_film"/></li>
+                <li>Vladislava Vančuru<input type="radio" class="radius-slider" value = "vancura" name="capek_film"/></li>
+                <li>Karla Čapka<input type="radio" class="radius-slider" value = "capek" name="capek_film"/></li>
+                <li>Eduarda Basse<input type="radio" class="radius-slider" value = "eduard_bass" name="capek_film"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+
+        <div id="result_capek_film"></div>
+    </section>
+
+    <section>
+        <p class = "question">15/ Kdo je autorkou románu <em>Vyhnání Gerty Schnirch</em>?</p>
+
+        <form style="float: left;">
+            <ul>
+                <li>Kateřina Tučková <input type="radio" class="radius-slider" value = "tuckova" name="vyhnani_gerty"/></li>
+                <li>Alena Mornštajnová<input type="radio" class="radius-slider" value = "alena_mornstajnova" name="vyhnani_gerty"/></li>
+                <li>Květa Legátová<input type="radio" class="radius-slider" value = "kvet_legatova" name="vyhnani_gerty"/></li>
+                <li>Božena Němcová<input type="radio" class="radius-slider" value = "bozena_nemcova" name="vyhnani_gerty"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+
+            <div id="result_vyhnani_gerty"></div>
+        </form>
+
+        <a href="img/Vyhnání_Gerty_Schnirch_07.jpg" target="_blank"><img src="img/Vyhnání_Gerty_Schnirch_07.jpg" alt="Vyhnání Gerty Schnirch" class = "vyhnani_gerty"></a>
+
+        <div style="clear:both;"></div>
+    </section>
+
+    <section>
+        <p class = "question">16/ Film <em>Účastníci zájezdu</em>, kterou zfilmoval Jiří Vejdělek v roce 2006, je natočen podle stejnojmenného románu. Kdo je jeho autorem?</p>
+
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/ej4_0CuLhgA?end=26" title="Účastníci zájezdu - TRAILER" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <form>
+            <ul>
+                <li>Emil Boček<input type="radio" class="radius-slider" value = "bocek" name="ucastnici_zajezdu"/></li>
+                <li>Miloš Urban<input type="radio" class="radius-slider" value = "urban" name="ucastnici_zajezdu"/></li>
+                <li>Květa Legátová<input type="radio" class="radius-slider" value = "kvet_legatova" name="ucastnici_zajezdu"/></li>
+                <li>Michal Viewegh<input type="radio" class="radius-slider" value = "viewegh" name="ucastnici_zajezdu"/></li>
+                <li>Jiří Hájíček<input type="radio" class="radius-slider" value = "hajicek" name="ucastnici_zajezdu"/></li>
+                <li>Patrik Hartl<input type="radio" class="radius-slider" value = "hartl" name="ucastnici_zajezdu"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+
+            <div id="result_ucastnici_zajezdu"></div>
+        </form>
+    </section>
+
+    <section>
+        <p class = "question">17/ Autorem románu <em>Zloději zelených koní (2015)</em> je Jiří Hájíček. Na základě této literární předlohl vznikl i stejnojmenný film řežiséra Dana Wlodarzyka (2016). Pokuste se vysvětlit, co název znamená:</p>
+
+        <form>
+            <ul>
+                <li>Postavy příběhu se rozhodnout ukrást stádo koní, a aby se vyhnuly odhalení, skrývají se v lesích. <input type="radio" class="radius-slider" value="lesy" name="zlodeji"/></li>
+                <li>Hlavní postavy příběhu se snaží uniknout před realitou a hledají útočiště v imaginárním světě, který symbolizují "zelení koně". <input type="radio" class="radius-slider" value="utociste" name="zlodeji"/></li>
+                <li>Postavy příběhu nelegálně těží vltavíny, aby se obohatily. <input type="radio" class="radius-slider" value="vltaviny" name="zlodeji"/></li>
+                <li> Postavy příběhu se snaží najít ztracené štěstí a svobodu, které nachází mezi stádem zvláštně zbarvených koní. <input type="radio" class="radius-slider" value="stesti" name="zlodeji"/></li>
+            </ul>
+            <button type="submit" id="submit_foto">Potvrdit</button>
+
+            <div id="result_zlodeji"></div>
+        </form>
+
+        <a href = "img/zeleni_kone.jpg" target="_blank"><img src="img/zeleni_kone.jpg" alt="Zloději zelených koní" class = "zeleni_kone"></a>
+
+        <div style="clear:both;"></div>
+    </section>
+
+    <section>
+        <p class = "question">18/ Divadelní hru <em>Noc na ...</em> napsal Jaroslav Vrchlický. Podle jeho předlohy vznikl mimo jiné i stejnojmenný filmový muzikál z roku 1973. Namísto tří teček doplňte název hradu, kde se děj tohoto díla odehrává. Napovědět by Vám měla pouze dobová vyobrazení vybraných hradů (klikem je zvětšíte).</p>
+
+        <form>
+            <div class="hrady">
+                <a href="img/ceskysternberk.jpg" target="_blank"><img src="img/ceskysternberk.jpg" id="hrad"></a><br>
+                <input type="radio" class="radius-slider" value="ceskysternberk" name="hrady"/></li>
+            </div>
+
+            <div class="hrady">
+                <a href="img/karlstejn.jpg" target="_blank"><img src="img/karlstejn.jpg" id="hrad"></a><br>
+                <input type="radio" class="radius-slider" value="karlstejn" name="hrady"/></li>
+            </div>
+
+            <div class="hrady">
+                <a href="img/krivoklat.jpg" target="_blank"><img src="img/krivoklat.jpg" id="hrad"></a><br>
+                <input type="radio" class="radius-slider" value="krivoklat" name="hrady"/></li>
+            </div>
+
+            <div class="hrady">
+                <a href="img/prazskyhrad.jpg" target="_blank"><img src="img/prazskyhrad.jpg" id="hrad"></a><br>
+                <input type="radio" class="radius-slider" value="prazskyhrad" name="hrady"/></li>
+            </div>
+
+            <div style="clear:both;"></div>
+            
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+
+        <div style="clear:both;"></div>
+
+        <div id="result_hrady"></div>
+    </section>
+
+    <section>
+        <p class = "question">19/ <em>Prodanou nevěstu</em> zkomponoval Bedřich Smetana. Kdo k ní ovšem napsal libreto? Najděte autora Smetanovy opery.</p>
+
+        <form>
+            <div class = "libreto">
+                <a href="img/sabina.jpg" target="_blank"></a><img src="img/sabina.jpg" alt="Karel Sabina" id="libreto_smetana"></a><br>
+                <input type="radio" class="radius-slider" value="sabina" name="libreto"/>
+                <span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Karel Sabina</span>
+            </div>
+
+            <div class = "libreto">
+                <a href = "img/krasnohorska.jpg" target="_blank"><img src="img/krasnohorska.jpg" alt="Eliška Krásnohorská" id="libreto_smetana"></a><br>
+                <input type="radio" class="radius-slider" value="krasnohorska" name="libreto"/>
+                <span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Eliška Krásnohorská</span>
+            </div>
+
+            <div class = "libreto">
+                <a href="img/zungel.png" target="_blank"><img src="img/zungel.png" alt="Emanuel Züngel" id="libreto_smetana"></a><br>
+                <input type="radio" class="radius-slider" value="zungel" name="libreto"/>
+                <span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Emanuel Züngel</span>
+            </div>
+
+            <div style="clear:both;"></div>
+
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+
+        <br>
+
+        <div id="result_libreto"></div>
+    </section>
+
+    <section>
+        <p class = "question">20/ Následující ukázka je z filmu <em>Smrt krásných srnců</em> Karla Kachyni , který jej natočil v roce 1986. Film vznikl podle stejnojmenné literární předlohy. Kdo je jejím autorem?</p>
+
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Pxh2mi9h4NY?start=180&end=230" title="Smrt krásných srnců - ukázky s Karlem Heřmánkem" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <form>
+            <ul>
+                <li>Ota Pavel<input type="radio" name="film" value="pavel"></li>
+                <li>Jan Werich<input type="radio" name="film" value="werich"></li>
+                <li>Karel Kachyňa<input type="radio" name="film" value="kachyna"></li>
+                <li>Miroslav Horníček<input type="radio" name="film" value="hornicek"></li>
+            </ul>
+
+            <button type="submit" id="submit_foto">Potvrdit</button>
+        </form>
+
+        <div id="result_film"></div>
+    </section>
+
+    <!-- Celkové vyhodnocení -->
+    <section class = "final_score">
+        <div style="float: left;">
+            <p class="score">Vaše celkové skóre:<br><br>
+            <span id="pocitadlo"></span> z 20 otázek = <span id="percent">%</span>
+            </p>
+        </div>
+        <div style="float: right;">
+            <p class="score">Nejvyšší skóre: </p>
+            <span id="highest_score"></span>
+        </div>
+        <div style="clear: both;"></div>
+    </section>
+
+    <script src="poklad_script.js"></script>
+
+    <footer>
+        © 2025 Richard Změlík - Jana Kolářová - Jana Vrajová<br>
+        <span style="float: right; font-size: 0.9em;">ČLNP version 1.0.0.</span>
+    </footer>
+</body>
+</html>
